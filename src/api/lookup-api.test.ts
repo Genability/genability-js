@@ -81,11 +81,11 @@ describe('Lookup api', () => {
     for(const lookup of response.results) {
       expect(isLookupValue(lookup)).toBeTruthy();
     }
-  }, 10000)
+  })
   it('should returns lookup stats for a property key', async () =>{
     const response: SingleResponse<LookupStats> = await restClient.getPropertyLookupStats('hourlyPricingDayAheadERCOT');
     expect(response.result).toBeTruthy();
     expect(response.errors).toBeUndefined();
     expect(response.result && isLookupStats(response.result)).toBeTruthy();
-  }, 10000)
+  })
 });

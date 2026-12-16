@@ -11,7 +11,6 @@ import {
   CalculatedCostRequest, isCalculatedCost, isCalculatedCostRequest, isMassCalculation, isMassCalculationRequest,
 } from '../types/on-demand-cost-calculation';
 import {Tariff} from '../types';
-jest.setTimeout(20000);
 describe('Calculation history api', () => {
   let calculatedCostRestClient: CalculatedCostApi;
   let tariffRestClient: TariffApi;

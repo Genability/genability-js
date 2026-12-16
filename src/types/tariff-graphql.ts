@@ -150,6 +150,7 @@ export const tariffGraphQLSchema = gql`
     hasTariffApplicability: Boolean
     hasRateApplicability: Boolean
     hasNetMetering: Boolean
+    hasRateWhenBilledRates: Boolean
     properties: [TariffProperty]
     rates: [TariffRate]
     documents: [TariffDocument]
@@ -176,6 +177,7 @@ export const tariffGraphQLSchema = gql`
     variableRateKey: String
     variableFactorKey: String
     edgePredominance: PredominanceRule
+    rateWhenBilled: Boolean
     territory: Territory
     season: Season
     timeOfUse: TimeOfUse

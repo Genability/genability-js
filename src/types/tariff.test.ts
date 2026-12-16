@@ -256,6 +256,29 @@ describe('tariff types', () => {
         expect(tariffRate.chargeClass).toEqual([ChargeClass.TRANSMISSION,ChargeClass.DISTRIBUTION]);
       }
     })
+
+    it('should keep rateWhenBilled on rates', () => {
+      const ratesJson = '[{\
+        "tariffRateId": 1,\
+        "tariffId": 1,\
+        "rateWhenBilled": true,\
+        "chargeClass": "TRANSMISSION,DISTRIBUTION"\
+       }]';
+      const json = JSON.parse(
+        `{\
+          "tariffId": "numberTariffId",\
+          "masterTariffId": "numberMasterTariffId",\
+          "tariffCode": "numberTariffCode",\
+          "tariffName": "numberTariffName",\
+          "lseId": "numberLseId",\
+          "lseName": "numberLseName",\
+          "rates": ${ratesJson}
+        }`
+      );
+      const tariff: Tariff = toTariffFromApi(json);
+      expect(isTariff(tariff)).toEqual(true);
+      expect(tariff.rates?.[0].rateWhenBilled).toEqual(true);
+    })
   });
   describe('works for TariffRateBand', () => {
     it('works with empty RateBands', () => {

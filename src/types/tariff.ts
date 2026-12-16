@@ -138,6 +138,7 @@ export interface Tariff {
   hasTariffApplicability?: boolean;
   hasRateApplicability?: boolean;
   hasNetMetering?: boolean | null;
+  hasRateWhenBilledRates?: boolean;
   properties?: TariffProperty[];
   rates?: TariffRate[];
   documents?: TariffDocument[];
@@ -165,6 +166,7 @@ export interface TariffRate {
   variableRateKey?: string;
   variableFactorKey?: string;
   edgePredominance?: PredominanceRule | null;
+  rateWhenBilled?: boolean;
   territory?: Territory;
   season?: Season;
   timeOfUse?: TimeOfUse;

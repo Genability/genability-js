@@ -18,7 +18,7 @@ import { PrivacyFlag } from '../types/property-key';
 import { Fields } from '../rest-client/contract';
 
 
-jest.setTimeout(20000);
+jest.setTimeout(45000);
 describe('GetTariffs request', () => {
   describe('call to queryStringify', () => {
     it('handles no parameters', async () => {

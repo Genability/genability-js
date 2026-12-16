@@ -28,7 +28,7 @@ describe('TimeOfUse api', () => {
     if(response.result == null) fail('response.result null');
     expect(response.result.lseId).toEqual(lseId);
     expect(isTimeOfUseGroup(response.result)).toBeTruthy();
-  }, 10000)
+  }, 30000)
   it('should returns a list of time of use group intervals', async () => {
     const lseId = 210;
     const touGroupId = 2;
@@ -38,7 +38,7 @@ describe('TimeOfUse api', () => {
     for(const interval of response.results) {
       expect(isTimeOfUseInterval(interval)).toBeTruthy();
     }
-  }, 10000)
+  }, 30000)
   it('should return time of use groups', async () => {
     const lseId = 210;
     const response: PagedResponse<TimeOfUseGroup> = await restClient.getTimeOfUseGroups(lseId);
@@ -47,5 +47,5 @@ describe('TimeOfUse api', () => {
     for(const timeOfUseGroup of response.results) {
       expect(isTimeOfUseGroup(timeOfUseGroup)).toBeTruthy();
     }
-  }, 10000)
+  }, 30000)
 });

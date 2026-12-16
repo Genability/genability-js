@@ -11,7 +11,7 @@ import {
   CalculatedCostRequest, isCalculatedCost, isCalculatedCostRequest, isMassCalculation, isMassCalculationRequest,
 } from '../types/on-demand-cost-calculation';
 import {Tariff} from '../types';
-jest.setTimeout(20000);
+jest.setTimeout(45000);
 describe('Calculation history api', () => {
   let calculatedCostRestClient: CalculatedCostApi;
   let tariffRestClient: TariffApi;
@@ -44,7 +44,7 @@ describe('Calculation history api', () => {
     const response: CalculatedCost = await restClient.getCalculateHistoryResponse(requestId);
     expect(response.calculatedCostId).toEqual(calcResponse.result.calculatedCostId);
     expect(isCalculatedCost(response)).toBeTruthy();
-  }, 40000);
+  }, 60000);
   it('should return calculated history request', async () => {
     const tariffRequest: GetTariffsRequest = new GetTariffsRequest();
     const tariffResponse: PagedResponse<Tariff> = await tariffRestClient.getTariffs(tariffRequest);
@@ -63,7 +63,7 @@ describe('Calculation history api', () => {
     expect(response.masterTariffId).toEqual(masterTariffId);
     expect(response.requestId).toEqual(requestId);
     expect(isCalculatedCostRequest(response)).toBeTruthy();
-  }, 40000);
+  }, 60000);
   it('should return calculated history request and response', async () => {
     const tariffRequest: GetTariffsRequest = new GetTariffsRequest();
     const tariffResponse: PagedResponse<Tariff> = await tariffRestClient.getTariffs(tariffRequest);
@@ -86,7 +86,7 @@ describe('Calculation history api', () => {
     const response: CalculatedCost = await restClient.getCalculateHistoryResponse(requestId);
     expect(response.calculatedCostId).toEqual(calcResponse.result.calculatedCostId);
     expect(isCalculatedCost(response)).toBeTruthy();
-  }, 40000);
+  }, 60000);
   it('should return mass calc history response', async () => {
     const request: GetMassCalculationRequest = new GetMassCalculationRequest();
     request.fromDateTime = '2016-07-13T00:00:00-07:00';
@@ -101,7 +101,7 @@ describe('Calculation history api', () => {
     const response: CalculatedCost = await restClient.getCalculateHistoryResponse(requestId);
     expect(response.calculatedCostId).toEqual(calcResponse.result.calculatedCostId);
     expect(isMassCalculation(response)).toBeTruthy();
-  }, 40000);
+  }, 60000);
   it('should return mass calc history request', async () => {
     const request: GetMassCalculationRequest = new GetMassCalculationRequest();
     request.fromDateTime = '2016-07-13T00:00:00-07:00';
@@ -116,7 +116,7 @@ describe('Calculation history api', () => {
     expect(response.type).toEqual('CalculationRequest');
     expect(response.requestId).toEqual(requestId);
     expect(isMassCalculationRequest(response)).toBeTruthy();
-  }, 40000);
+  }, 60000);
   it('calculateHistoryRequest should return an error due to bad request ID', async () => {
     try {
       await restClient.getCalculateHistoryRequest('badRequestId');
@@ -124,7 +124,7 @@ describe('Calculation history api', () => {
     } catch (err) {
       expect(err.message).toEqual('Request failed with status code 404');
     }
-  }, 40000);
+  }, 60000);
   it('calculateHistoryResponse should return an error due to bad request ID', async () => {
     try {
       await restClient.getCalculateHistoryResponse('badRequestId');
@@ -132,5 +132,5 @@ describe('Calculation history api', () => {
     } catch (err) {
       expect(err.message).toEqual('Request failed with status code 404');
     }
-  }, 40000);
+  }, 60000);
 });

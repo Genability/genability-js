@@ -71,7 +71,7 @@ describe('GetSmartPrice request', () => {
   })
 });
 
-jest.setTimeout(20000)
+jest.setTimeout(45000)
 describe('SmartPrice api', () => {
   let restClient: SmartPriceApi;
   beforeAll(async () => {

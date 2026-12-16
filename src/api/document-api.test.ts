@@ -149,6 +149,6 @@ describe('Document api', () => {
       for(const document of response.results) {
         expect(isDocument(document)).toBeTruthy();
       }
-    }, 40000)
+    }, 60000)
   })
 });

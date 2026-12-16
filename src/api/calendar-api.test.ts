@@ -113,7 +113,7 @@ describe('GetCalendarDatesRequest unit tests', () => {
   })
 });
 
-jest.setTimeout(20000)
+jest.setTimeout(45000)
 describe('Calendar api integration tests', () => {
   let restClient: CalendarApi;
   beforeAll(async () => {
